@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice d'entraînement — module 1</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;
+ -webkit-user-select:none;-moz-user-select:none;user-select:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+.consigne{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:26px 0 8px;font-size:15px}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.etiq{display:inline-block;background:var(--prune-clair);color:var(--prune-fonce);font-size:11.5px;
+ letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:11px;font-weight:700;margin-bottom:10px}
+.enonce{font-weight:700;color:var(--vert);font-size:16.5px;margin:0 0 12px}
+.scenario{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{margin:7px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--filet);
+ border-radius:8px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.opts label:hover{border-color:var(--accent);background:#FDF9FC}
+.opts input{margin-top:4px;accent-color:var(--prune);flex:0 0 auto}
+.opts label.bonne{border-color:var(--ok);background:#F1F8F3}
+.opts label.mauvaise{border-color:var(--ko);background:#FBF2F2}
+.fb{margin-top:14px;padding:13px 16px;border-radius:8px;font-size:14.7px;display:none}
+.fb.on{display:block}
+.fb.j{background:#F1F8F3;border-left:4px solid var(--ok)}
+.fb.n{background:#FBF2F2;border-left:4px solid var(--ko)}
+.fb .verdict{font-weight:800;display:block;margin-bottom:5px}
+.fb.j .verdict{color:var(--ok)}.fb.n .verdict{color:var(--ko)}
+.ref{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--gris-moyen);font-style:italic}
+button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button.principal{background:var(--prune);color:#fff}
+button.principal:hover{background:var(--prune-fonce)}
+button.principal:disabled{background:#D9CBD5;color:#fff;cursor:not-allowed}
+button.secondaire{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--prune)}
+.barre-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.bilan{display:none;margin:28px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--filet);background:#fff}
+.bilan.on{display:block}
+.bilan .tete{padding:20px 24px;color:#fff;text-align:center}
+.bilan .tete .pct{font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1}
+.bilan .tete .lib{font-size:14px;letter-spacing:.11em;text-transform:uppercase;margin-top:6px;opacity:.92}
+.bilan .corps{padding:18px 24px;font-size:15px}
+.progression{height:7px;background:var(--filet);border-radius:4px;overflow:hidden;margin:22px 0 4px}
+.progression i{display:block;height:100%;background:var(--prune);width:0;transition:width .3s}
+.compteur{font-size:12.5px;color:var(--gris-moyen);text-align:right}
+input[type=number]{font-family:inherit;font-size:15.5px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--vert);font-weight:700;width:130px;
+ -webkit-user-select:text;-moz-user-select:text;user-select:text}
+input:focus{outline:0;border-color:var(--accent)}
+input.bon{border-color:var(--ok);background:#F1F8F3}
+input.faux{border-color:var(--ko);background:#FBF2F2}
+.ligne-reponse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ligne-reponse .unite{font-size:14.5px;color:var(--gris-moyen)}
+.reserve{display:flex;flex-wrap:wrap;gap:9px;padding:16px;background:#fff;border:1.5px dashed var(--accent);
+ border-radius:10px;min-height:64px;align-content:flex-start}
+.jeton{background:var(--prune-clair);border:1.5px solid var(--accent);color:var(--prune-fonce);
+ padding:8px 13px;border-radius:20px;font-size:14.3px;font-weight:700;cursor:grab;line-height:1.35}
+.jeton.actif{background:var(--prune);color:#fff;border-color:var(--prune-fonce);box-shadow:0 0 0 3px rgba(140,30,112,.18)}
+.jeton.bon{background:#EAF5EE;border-color:var(--ok);color:#1E5334}
+.jeton.faux{background:#FBF2F2;border-color:var(--ko);color:#8C2626}
+.zones{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.zone{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 14px;min-height:120px}
+.zone.survol{border-color:var(--prune);background:#FDF7FB}
+.zone h4{margin:0 0 4px;font-family:Georgia,serif;font-size:15.5px;color:var(--prune-fonce)}
+.zone .desc{font-size:12.7px;color:var(--gris-moyen);margin:0 0 10px;line-height:1.4}
+.zone .depot{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.aide{font-size:13.6px;color:var(--gris-moyen);margin-top:10px;font-style:italic}
+footer.pied{text-align:center;font-size:12.4px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:560px){h1{font-size:22px}.carte{padding:16px 15px}.wrap{padding:0 13px 44px}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Bloc 2 <span>/</span> Journée 6 — Module 1</div><h1>Exercice d'entraînement — module 1</h1><p class="sous">3 activités · l&#x27;hypothèque légale spéciale du prêteur de deniers · non noté, rien à déposer · environ 18 min</p>
+</div></header>
+<div class="wrap">
+<div class="consigne"><b>🎯 Exercice d'entraînement.</b> Trois activités : trier dix projets selon la garantie possible, trancher huit situations, vérifier six affirmations. La ligne directrice du module : <b>un bien existant · un prix payé · un rang pris à l'inscription · pas de taxe de publicité foncière</b>. Aucune note n'est conservée et rien n'est à déposer.</div>
+<div class="progression"><i id="jauge"></i></div>
+<div class="compteur" id="compteur">0 / 24 réponses</div>
+<div class="carte"><span class="etiq">Activité 1 — Le prêteur de deniers est-il possible ?</span><div class="scenario">Dix projets de financement. Pour chacun, la garantie du prêteur de deniers peut-elle couvrir le prêt ? Attention : un même prêt peut n&#x27;être garanti que pour partie.</div><div class="reserve" id="reserve"><div class="jeton" draggable="true" data-id="j7">Contrat de construction de maison individuelle sur un terrain déjà détenu</div><div class="jeton" draggable="true" data-id="j8">Prêt destiné uniquement à des travaux de rénovation énergétique</div><div class="jeton" draggable="true" data-id="j3">Achat d&#x27;un terrain à bâtir</div><div class="jeton" draggable="true" data-id="j2">Achat d&#x27;une maison neuve déjà achevée, livrée et réceptionnée</div><div class="jeton" draggable="true" data-id="j5">Achat d&#x27;un terrain et construction de la maison, dans un même financement</div><div class="jeton" draggable="true" data-id="j1">Achat d&#x27;un appartement ancien, sans travaux, avec un prêt dont l&#x27;acte mentionne la destination des fonds</div><div class="jeton" draggable="true" data-id="j9">Rachat en 2026 du prêt d&#x27;un appartement acheté en 2019</div><div class="jeton" draggable="true" data-id="j6">Achat d&#x27;un appartement en vente en l&#x27;état futur d&#x27;achèvement (VEFA)</div><div class="jeton" draggable="true" data-id="j4">Achat d&#x27;une maison ancienne et 30 000 € de travaux, avec un seul prêt</div><div class="jeton" draggable="true" data-id="j10">Achat d&#x27;un appartement ancien, mais l&#x27;acte de prêt ne constate pas la destination des fonds</div></div><p class="aide">Faites glisser les étiquettes, ou touchez une étiquette puis la colonne.</p><div class="zones"><div class="zone" data-zone="oui"><h4>Possible</h4><p class="desc">pour tout le prêt</p><div class="depot"></div></div><div class="zone" data-zone="partiel"><h4>Possible en partie</h4><p class="desc">à compléter par une autre garantie</p><div class="depot"></div></div><div class="zone" data-zone="non"><h4>Impossible</h4><p class="desc">autre garantie à prévoir</p><div class="depot"></div></div></div><div class="fb" id="fbT"></div></div>
+<div class="carte"><span class="etiq">Activité 2 — Huit situations</span><div class="scenario">Pour chacune, choisissez la réponse exacte.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un client vous demande pourquoi vous parlez d&#x27;« hypothèque légale » alors qu&#x27;il n&#x27;a signé aucune convention d&#x27;hypothèque. Que lui répondez-vous ?</p><ul class="opts"><li><label id="cl0_0"><input type="radio" name="ca0" value="0"><span>Elle naît de la loi dès lors que ses conditions sont réunies, sans convention d&#x27;hypothèque</span></label></li><li><label id="cl0_1"><input type="radio" name="ca0" value="1"><span>Elle naît d&#x27;un jugement du tribunal judiciaire</span></label></li><li><label id="cl0_2"><input type="radio" name="ca0" value="2"><span>Le mot « légale » signifie qu&#x27;elle est gratuite</span></label></li><li><label id="cl0_3"><input type="radio" name="ca0" value="3"><span>Elle ne se constitue que sur décision de la banque, sans le client</span></label></li></ul><div class="fb" id="fca0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un notaire inscrit la garantie du prêteur de deniers trois semaines après la vente. Un autre créancier a inscrit une hypothèque judiciaire entre-temps. Qui prime ?</p><ul class="opts"><li><label id="cl1_0"><input type="radio" name="ca1" value="0"><span>Le prêteur de deniers, car son rang remonte au jour de la vente</span></label></li><li><label id="cl1_1"><input type="radio" name="ca1" value="1"><span>Le créancier qui a inscrit le premier</span></label></li><li><label id="cl1_2"><input type="radio" name="ca1" value="2"><span>Les deux viennent à égalité</span></label></li><li><label id="cl1_3"><input type="radio" name="ca1" value="3"><span>Le prêteur de deniers, s&#x27;il a inscrit dans les deux mois</span></label></li></ul><div class="fb" id="fca1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Vous retrouvez dans un dossier de 2018 la mention « privilège de prêteur de deniers ». Ce document est-il faux ?</p><ul class="opts"><li><label id="cl2_0"><input type="radio" name="ca2" value="0"><span>Oui, il doit être refait</span></label></li><li><label id="cl2_1"><input type="radio" name="ca2" value="1"><span>Oui, le privilège a été annulé rétroactivement</span></label></li><li><label id="cl2_2"><input type="radio" name="ca2" value="2"><span>Non : c&#x27;est la dénomination en vigueur avant le 1er janvier 2022</span></label></li><li><label id="cl2_3"><input type="radio" name="ca2" value="3"><span>Non, les deux régimes coexistent pour les nouveaux prêts</span></label></li></ul><div class="fb" id="fca2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Pourquoi la garantie du prêteur de deniers coûte-t-elle moins cher qu&#x27;une hypothèque conventionnelle ?</p><ul class="opts"><li><label id="cl3_0"><input type="radio" name="ca3" value="0"><span>Parce qu&#x27;elle ne nécessite aucun notaire</span></label></li><li><label id="cl3_1"><input type="radio" name="ca3" value="1"><span>Parce qu&#x27;elle ne paie pas de contribution de sécurité immobilière</span></label></li><li><label id="cl3_2"><input type="radio" name="ca3" value="2"><span>Parce qu&#x27;elle n&#x27;est pas inscrite</span></label></li><li><label id="cl3_3"><input type="radio" name="ca3" value="3"><span>Parce qu&#x27;elle est exonérée de taxe de publicité foncière</span></label></li></ul><div class="fb" id="fca3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Que permet le droit de suite attaché à cette garantie ?</p><ul class="opts"><li><label id="cl4_0"><input type="radio" name="ca4" value="0"><span>Saisir le bien même s&#x27;il a été vendu à un tiers, tant que l&#x27;inscription produit effet</span></label></li><li><label id="cl4_1"><input type="radio" name="ca4" value="1"><span>Être payé avant tous les autres créanciers sans exception</span></label></li><li><label id="cl4_2"><input type="radio" name="ca4" value="2"><span>Poursuivre d&#x27;abord la caution</span></label></li><li><label id="cl4_3"><input type="radio" name="ca4" value="3"><span>Prélever directement les loyers du bien</span></label></li></ul><div class="fb" id="fca4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un couple achète un appartement ancien et veut financer 15 000 € de travaux dans le même prêt de 200 000 €. Que proposez-vous ?</p><ul class="opts"><li><label id="cl5_0"><input type="radio" name="ca5" value="0"><span>Une seule garantie du prêteur de deniers sur 200 000 €</span></label></li><li><label id="cl5_1"><input type="radio" name="ca5" value="1"><span>La garantie du prêteur de deniers sur la part qui paie le prix, une hypothèque conventionnelle ou une caution sur la part travaux</span></label></li><li><label id="cl5_2"><input type="radio" name="ca5" value="2"><span>Une caution obligatoire sur la totalité</span></label></li><li><label id="cl5_3"><input type="radio" name="ca5" value="3"><span>Aucune garantie : les travaux sont accessoires à l&#x27;achat</span></label></li></ul><div class="fb" id="fca5"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Le client demande ce qui se passe s&#x27;il revend le bien dans cinq ans, avant la fin du prêt.</p><ul class="opts"><li><label id="cl6_0"><input type="radio" name="ca6" value="0"><span>Rien : la garantie disparaît automatiquement à la revente</span></label></li><li><label id="cl6_1"><input type="radio" name="ca6" value="1"><span>La banque peut refuser la vente</span></label></li><li><label id="cl6_2"><input type="radio" name="ca6" value="2"><span>Il faudra une mainlevée pour libérer le bien, avec un coût de quelques centaines d&#x27;euros</span></label></li><li><label id="cl6_3"><input type="radio" name="ca6" value="3"><span>Il doit conserver le bien jusqu&#x27;au terme du prêt</span></label></li></ul><div class="fb" id="fca6"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Quel est le meilleur argument pour proposer cette garantie à un acheteur dans l&#x27;ancien ?</p><ul class="opts"><li><label id="cl7_0"><input type="radio" name="ca7" value="0"><span>Elle n&#x27;engage aucun proche</span></label></li><li><label id="cl7_1"><input type="radio" name="ca7" value="1"><span>Elle évite toute formalité</span></label></li><li><label id="cl7_2"><input type="radio" name="ca7" value="2"><span>Elle donne un meilleur taux d&#x27;intérêt</span></label></li><li><label id="cl7_3"><input type="radio" name="ca7" value="3"><span>Elle protège la banque comme une hypothèque, pour un coût moindre faute de taxe de publicité foncière</span></label></li></ul><div class="fb" id="fca7"></div></div></div>
+<div class="carte"><span class="etiq">Activité 3 — Vrai ou faux</span><div class="scenario">Six affirmations sur la garantie du prêteur de deniers.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Depuis 2022, la garantie du prêteur de deniers doit être inscrite dans les deux mois de la vente pour prendre rang au jour de la vente.</p><ul class="opts"><li><label id="vl0_1"><input type="radio" name="vf0" value="1"><span>Vrai</span></label></li><li><label id="vl0_0"><input type="radio" name="vf0" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">La garantie du prêteur de deniers confère un droit de préférence et un droit de suite.</p><ul class="opts"><li><label id="vl1_1"><input type="radio" name="vf1" value="1"><span>Vrai</span></label></li><li><label id="vl1_0"><input type="radio" name="vf1" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un logement neuf déjà achevé peut être financé avec la garantie du prêteur de deniers.</p><ul class="opts"><li><label id="vl2_1"><input type="radio" name="vf2" value="1"><span>Vrai</span></label></li><li><label id="vl2_0"><input type="radio" name="vf2" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">La garantie du prêteur de deniers ne supporte aucuns frais.</p><ul class="opts"><li><label id="vl3_1"><input type="radio" name="vf3" value="1"><span>Vrai</span></label></li><li><label id="vl3_0"><input type="radio" name="vf3" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;acte de prêt doit constater que les fonds sont destinés à payer le prix de l&#x27;immeuble.</p><ul class="opts"><li><label id="vl4_1"><input type="radio" name="vf4" value="1"><span>Vrai</span></label></li><li><label id="vl4_0"><input type="radio" name="vf4" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un prêt de rachat de crédit peut être garanti par une nouvelle hypothèque légale du prêteur de deniers.</p><ul class="opts"><li><label id="vl5_1"><input type="radio" name="vf5" value="1"><span>Vrai</span></label></li><li><label id="vl5_0"><input type="radio" name="vf5" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv5"></div></div></div>
+ <div class="bilan" id="bilan">
+  <div class="tete" id="bilan-tete"><div class="pct" id="bilan-pct">0 %</div><div class="lib" id="bilan-lib"></div></div>
+  <div class="corps" id="bilan-corps"></div>
+ </div>
+ <div class="barre-actions">
+  <button class="principal" id="btn-valider">Vérifier mes réponses</button>
+  <button class="secondaire" id="btn-refaire">Refaire l'exercice</button>
+ </div>
+</div>
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+(function(){
+  function libre(e){ var t=e.target; return t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT'); }
+  ['copy','cut','contextmenu'].forEach(function(ev){
+    document.addEventListener(ev,function(e){ if(!libre(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(libre(e)) return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey) && ['c','x','a','s','p','u'].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+function palier(p){
+  if(p>=90) return {lib:'Excellent', c:'#2F7A4F'};
+  if(p>=70) return {lib:'Validé', c:'#3F7A5E'};
+  if(p>=50) return {lib:'À consolider', c:'#B5852A'};
+  return {lib:'À retravailler', c:'#B23B3B'};
+}
+function afficherBilan(bon,total,texte){
+  var p = total? Math.round(bon*100/total):0, pa=palier(p);
+  document.getElementById('bilan-tete').style.background=pa.c;
+  document.getElementById('bilan-pct').textContent=p+' %';
+  document.getElementById('bilan-lib').textContent=pa.lib+' — '+bon+' / '+total;
+  document.getElementById('bilan-corps').innerHTML=texte;
+  var b=document.getElementById('bilan'); b.classList.add('on');
+  b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+var JZ={"j1": "oui", "j2": "oui", "j3": "oui", "j4": "partiel", "j5": "partiel", "j6": "non", "j7": "non", "j8": "non", "j9": "non", "j10": "non"}, JL={"j1": "Achat d'un appartement ancien, sans travaux, avec un prêt dont l'acte mentionne la destination des fonds", "j2": "Achat d'une maison neuve déjà achevée, livrée et réceptionnée", "j3": "Achat d'un terrain à bâtir", "j4": "Achat d'une maison ancienne et 30 000 € de travaux, avec un seul prêt", "j5": "Achat d'un terrain et construction de la maison, dans un même financement", "j6": "Achat d'un appartement en vente en l'état futur d'achèvement (VEFA)", "j7": "Contrat de construction de maison individuelle sur un terrain déjà détenu", "j8": "Prêt destiné uniquement à des travaux de rénovation énergétique", "j9": "Rachat en 2026 du prêt d'un appartement acheté en 2019", "j10": "Achat d'un appartement ancien, mais l'acte de prêt ne constate pas la destination des fonds"}, JE={"j1": "Le cas type : un immeuble existant, un prix payé avec les fonds prêtés, une destination constatée dans l'acte de prêt.", "j2": "Le bien existe au jour de la vente : neuf ne veut pas dire futur. Seul compte le fait qu'un prix soit payé pour un immeuble qui existe.", "j3": "Le terrain existe : le prêt qui en paie le prix peut être garanti. La construction qui suivra, elle, relèvera d'une autre garantie.", "j4": "La part du prêt qui paie le prix peut être garantie par le prêteur de deniers ; la part travaux doit l'être autrement, par une hypothèque conventionnelle ou une caution.", "j5": "Le prix du terrain peut être garanti par le prêteur de deniers. La construction n'existe pas encore : elle relève de l'hypothèque conventionnelle sur biens futurs ou d'une caution.", "j6": "Le bien n'existe pas au jour de la vente : aucun prix d'immeuble existant n'est payé. Hypothèque conventionnelle ou caution.", "j7": "Rien n'est acheté : on construit. Le prêteur de deniers suppose le paiement du prix d'une acquisition.", "j8": "Des travaux ne sont pas le prix d'un immeuble. Hypothèque conventionnelle, caution ou, pour de petits montants, aucune garantie réelle.", "j9": "Le prix a été payé en 2019 avec d'autres fonds. Le nouveau prêt ne paie pas une acquisition : il rembourse une dette. Il faut une autre garantie, ou une subrogation dans la garantie existante.", "j10": "La condition de preuve fait défaut : le texte exige que l'acte d'emprunt constate authentiquement la destination des fonds, et la quittance du vendeur leur emploi."}, ZL={"oui": "Possible", "partiel": "Possible en partie", "non": "Impossible"}, CS=[{"c": 0, "e": "Légale parce que sa source est la loi : l'article 2402 du code civil l'accorde au prêteur de deniers lorsque les conditions sont réunies. Les hypothèques peuvent naître d'une convention, de la loi ou d'un jugement.", "opts": ["Elle naît de la loi dès lors que ses conditions sont réunies, sans convention d'hypothèque", "Elle naît d'un jugement du tribunal judiciaire", "Le mot « légale » signifie qu'elle est gratuite", "Elle ne se constitue que sur décision de la banque, sans le client"]}, {"c": 1, "e": "Depuis le 1er janvier 2022, les hypothèques légales spéciales prennent rang à la date de leur inscription. La rétroactivité au jour de la vente a disparu, et avec elle le délai de deux mois qui la conditionnait : l'inscription doit être faite sans attendre.", "opts": ["Le prêteur de deniers, car son rang remonte au jour de la vente", "Le créancier qui a inscrit le premier", "Les deux viennent à égalité", "Le prêteur de deniers, s'il a inscrit dans les deux mois"]}, {"c": 2, "e": "Avant la réforme, c'était bien un privilège immobilier spécial. Depuis le 1er janvier 2022, pour les nouveaux actes, c'est une hypothèque légale spéciale. Les sûretés constituées avant cette date restent soumises à la loi ancienne.", "opts": ["Oui, il doit être refait", "Oui, le privilège a été annulé rétroactivement", "Non : c'est la dénomination en vigueur avant le 1er janvier 2022", "Non, les deux régimes coexistent pour les nouveaux prêts"]}, {"c": 3, "e": "Elle reste inscrite, elle passe par le notaire et la contribution de sécurité immobilière reste due. L'économie tient à la seule taxe de publicité foncière, dont elle est exonérée.", "opts": ["Parce qu'elle ne nécessite aucun notaire", "Parce qu'elle ne paie pas de contribution de sécurité immobilière", "Parce qu'elle n'est pas inscrite", "Parce qu'elle est exonérée de taxe de publicité foncière"]}, {"c": 0, "e": "Le droit de suite permet de saisir l'immeuble entre les mains d'un acquéreur. Le droit de préférence, lui, permet d'être payé sur le prix selon son rang — et non avant tous les créanciers sans exception.", "opts": ["Saisir le bien même s'il a été vendu à un tiers, tant que l'inscription produit effet", "Être payé avant tous les autres créanciers sans exception", "Poursuivre d'abord la caution", "Prélever directement les loyers du bien"]}, {"c": 1, "e": "Le prêteur de deniers garantit ce qui paie le prix de l'immeuble existant. Les travaux n'en font pas partie : ils doivent être couverts par une autre garantie. C'est le montage dit mixte.", "opts": ["Une seule garantie du prêteur de deniers sur 200 000 €", "La garantie du prêteur de deniers sur la part qui paie le prix, une hypothèque conventionnelle ou une caution sur la part travaux", "Une caution obligatoire sur la totalité", "Aucune garantie : les travaux sont accessoires à l'achat"]}, {"c": 2, "e": "Tant que l'inscription produit effet, le bien vendu reste grevé. Pour le vendre libre, le prêt est remboursé et une mainlevée est donnée par acte notarié, puis l'inscription est radiée.", "opts": ["Rien : la garantie disparaît automatiquement à la revente", "La banque peut refuser la vente", "Il faudra une mainlevée pour libérer le bien, avec un coût de quelques centaines d'euros", "Il doit conserver le bien jusqu'au terme du prêt"]}, {"c": 3, "e": "C'est la bonne façon de la présenter : la même protection qu'une hypothèque pour le prêteur, un coût réduit pour l'emprunteur. Elle ne dispense pas des formalités et n'a pas d'effet sur le taux.", "opts": ["Elle n'engage aucun proche", "Elle évite toute formalité", "Elle donne un meilleur taux d'intérêt", "Elle protège la banque comme une hypothèque, pour un coût moindre faute de taxe de publicité foncière"]}], VF=[{"r": false, "e": "Faux. Ce mécanisme était celui de l'ancien privilège. Depuis le 1er janvier 2022, le rang est pris à la date de l'inscription : il n'y a plus de rétroactivité, donc plus de délai de deux mois qui la conditionne.", "ref": "art. 2418 C. civ."}, {"r": true, "e": "Vrai. Ce sont les deux attributs de toute hypothèque : être payé sur le prix selon son rang, et saisir le bien entre les mains d'un acquéreur.", "ref": "art. 2402 et 2454 C. civ."}, {"r": true, "e": "Vrai. Ce qui compte n'est pas l'âge du bien mais son existence au jour de la vente : un logement neuf achevé est un immeuble existant.", "ref": "art. 2402, 2° C. civ."}, {"r": false, "e": "Faux. Elle est exonérée de taxe de publicité foncière, mais restent dus les émoluments du notaire, la TVA sur ces émoluments, la contribution de sécurité immobilière et les débours.", "ref": "CGI, art. 881 H et 881 M"}, {"r": true, "e": "Vrai. C'est la condition de preuve : l'acte d'emprunt constate authentiquement la destination des fonds, et la quittance du vendeur constate qu'ils ont servi au paiement.", "ref": "art. 2402, 2° C. civ."}, {"r": false, "e": "Faux. Le rachat ne paie pas le prix d'une acquisition : il rembourse un autre prêt. Il appelle une hypothèque conventionnelle, une caution, ou une subrogation dans la garantie existante.", "ref": "art. 2402, 2° C. civ."}];
+var NJ=Object.keys(JZ).length, valide=false, actif=null;
+var TOTAL = NJ + CS.length + VF.length;
+function placesJ(){ return document.querySelectorAll('.zone .depot .jeton').length; }
+function progresse(){
+  var n = placesJ();
+  for(var i=0;i<CS.length;i++){ if(document.querySelector('input[name="ca'+i+'"]:checked')) n++; }
+  for(var m=0;m<VF.length;m++){ if(document.querySelector('input[name="vf'+m+'"]:checked')) n++; }
+  document.getElementById('jauge').style.width = Math.round(n*100/TOTAL)+'%';
+  document.getElementById('compteur').textContent = n+' / '+TOTAL+' réponses';
+  document.getElementById('btn-valider').disabled = (n<TOTAL) || (placesJ()!==NJ) || valide;
+}
+document.querySelectorAll('input[type=radio]').forEach(function(x){ x.addEventListener('change', progresse); });
+function deselect(){ if(actif){ actif.classList.remove('actif'); actif=null; } }
+function deposer(j,c){ if(valide) return; c.appendChild(j); deselect(); progresse(); }
+var res=document.getElementById('reserve');
+document.querySelectorAll('.jeton').forEach(function(j){
+  j.addEventListener('click', function(e){
+    if(valide) return; e.stopPropagation();
+    if(actif && actif!==j){
+      var c=j.parentElement;
+      if(c.classList.contains('depot')||c.classList.contains('reserve')){ deposer(actif,c); return; }
+    }
+    if(j.parentElement.classList.contains('depot')){ deposer(j,res); return; }
+    if(actif===j){ deselect(); return; }
+    deselect(); actif=j; j.classList.add('actif');
+  });
+  j.addEventListener('dragstart', function(e){
+    if(valide){ e.preventDefault(); return; }
+    actif=j; e.dataTransfer.setData('text/plain', j.dataset.id);
+  });
+});
+document.querySelectorAll('.zone').forEach(function(z){
+  var dep=z.querySelector('.depot');
+  z.addEventListener('dragover', function(e){ if(!valide){ e.preventDefault(); z.classList.add('survol'); } });
+  z.addEventListener('dragleave', function(){ z.classList.remove('survol'); });
+  z.addEventListener('drop', function(e){ e.preventDefault(); z.classList.remove('survol'); if(actif) deposer(actif,dep); });
+  z.addEventListener('click', function(){ if(actif) deposer(actif,dep); });
+});
+res.addEventListener('dragover', function(e){ if(!valide) e.preventDefault(); });
+res.addEventListener('drop', function(e){ e.preventDefault(); if(actif) deposer(actif,res); });
+res.addEventListener('click', function(){ if(actif) deposer(actif,res); });
+document.body.addEventListener('click', deselect);
+
+document.getElementById('btn-valider').addEventListener('click', function(e){
+  e.stopPropagation();
+  if(valide) return; valide=true; deselect();
+  var bon=0, bonJ=0, li='';
+  Object.keys(JZ).forEach(function(id){
+    var j=document.querySelector('.jeton[data-id="'+id+'"]');
+    var z=j.closest('.zone'), juste = z && z.dataset.zone===JZ[id];
+    j.classList.add(juste?'bon':'faux'); j.setAttribute('draggable','false');
+    if(juste) bonJ++; else li += '<li><b>'+JL[id]+'</b> → '+ZL[JZ[id]]+'. '+JE[id]+'</li>';
+  });
+  bon += bonJ;
+  var ft=document.getElementById('fbT');
+  ft.innerHTML='<span class="verdict">'+(bonJ===NJ?'✓ Chaque projet est rangé au bon endroit':'✗ '+bonJ+' / '+NJ+' bien rangés')+'</span>'
+    + (li ? '<b>À corriger :</b><ul style="margin:8px 0 0;padding-left:20px">'+li+'</ul>'
+          : 'Vous distinguez le prix payé, la part travaux et les biens qui n\'existent pas encore.');
+  ft.className='fb on '+(bonJ===NJ?'j':'n');
+  for(var i=0;i<CS.length;i++){
+    var ch=document.querySelector('input[name="ca'+i+'"]:checked');
+    var idx=ch?parseInt(ch.value,10):-1, juste3=(idx===CS[i].c);
+    if(juste3) bon++;
+    document.getElementById('cl'+i+'_'+CS[i].c).classList.add('bonne');
+    if(!juste3 && idx>=0) document.getElementById('cl'+i+'_'+idx).classList.add('mauvaise');
+    document.querySelectorAll('input[name="ca'+i+'"]').forEach(function(r){ r.disabled=true; });
+    var f3=document.getElementById('fca'+i);
+    var h3='<span class="verdict">'+(juste3?'✓ Exact':'✗ Inexact')+'</span>';
+    if(!juste3) h3 += '<div style="margin-bottom:6px"><b>Réponse attendue :</b> '+CS[i].opts[CS[i].c]+'</div>';
+    f3.innerHTML = h3 + CS[i].e;
+    f3.className='fb on '+(juste3?'j':'n');
+  }
+  for(var m=0;m<VF.length;m++){
+    var ch2=document.querySelector('input[name="vf'+m+'"]:checked');
+    var rep=ch2?(ch2.value==='1'):null, juste4=(rep===VF[m].r);
+    if(juste4) bon++;
+    document.getElementById('vl'+m+'_'+(VF[m].r?1:0)).classList.add('bonne');
+    if(!juste4 && ch2) document.getElementById('vl'+m+'_'+ch2.value).classList.add('mauvaise');
+    document.querySelectorAll('input[name="vf'+m+'"]').forEach(function(r){ r.disabled=true; });
+    var f4=document.getElementById('fv'+m);
+    f4.innerHTML='<span class="verdict">'+(juste4?'✓ Exact':'✗ Inexact')+'</span>'+VF[m].e
+               +'<span class="ref">'+VF[m].ref+'</span>';
+    f4.className='fb on '+(juste4?'j':'n');
+  }
+  document.getElementById('btn-valider').disabled=true;
+  document.getElementById('btn-valider').textContent='Atelier validé';
+  afficherBilan(bon, TOTAL, "Cet exercice n'est pas noté et ne laisse aucune trace : refaites-le autant de fois que nécessaire. Les trois réflexes : <b>le bien existe-t-il ? · le prêt paie-t-il son prix ? · l'inscription est-elle faite sans attendre ?</b> Quand les trois activités passent sans hésitation, enchaînez sur le <b>QCM du module 1</b>.");
+});
+progresse();
+
+document.getElementById('btn-refaire').addEventListener('click',function(){ location.reload(); });
+</script></body></html>
